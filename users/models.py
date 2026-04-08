@@ -13,7 +13,7 @@ class CustomUserManager(BaseUserManager):
         Создает и сохраняет обычного пользователя
         """
         if not email:
-            raise ValueError(_("Email должен быть указан"))
+            raise ValueError("Email должен быть указан")
         email = self.normalize_email(email)
         user = self.model(email=email, **extra_fields)
         user.set_password(password)
@@ -29,9 +29,9 @@ class CustomUserManager(BaseUserManager):
         extra_fields.setdefault("is_active", True)
 
         if extra_fields.get("is_staff") is not True:
-            raise ValueError(_("Суперпользователь должен иметь is_staff=True"))
+            raise ValueError("Суперпользователь должен иметь is_staff=True")
         if extra_fields.get("is_superuser") is not True:
-            raise ValueError(_("Суперпользователь должен иметь is_superuser=True"))
+            raise ValueError("Суперпользователь должен иметь is_superuser=True")
 
         return self.create_user(email, password, **extra_fields)
 

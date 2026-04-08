@@ -1,3 +1,9 @@
-from django.shortcuts import render
+from django.views.generic import ListView
 
-# Create your views here.
+from diary.models import DiaryEntry
+
+
+class DiaryEntryListView(ListView):
+    model = DiaryEntry
+    context_object_name = 'diary_entries'
+    template_name = 'diary/entries_list.html'
