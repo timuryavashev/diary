@@ -1,0 +1,63 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}{{ diary_entry.title }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white py-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <h3 class="mb-0">{{ diary_entry.title }}</h3>
+                <div class="btn-group">
+                    <a href="{% url 'diary:entry_update' diary_entry.pk %}" class="btn btn-sm btn-outline-secondary">✏️</a>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                            data-bs-target="#deleteModal">🗑️
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="text-muted small mb-3">
+                📅 {{ diary_entry.entry_date|date:"d.m.Y" }} |
+                🕐 {{ diary_entry.created_at|date:"H:i" }}
+                {% if diary_entry.updated_at != diary_entry.created_at %}
+                | ✏️ Обновлено {{ diary_entry.updated_at|date:"d.m.Y" }}
+                {% endif %}
+            </div>
+
+
+                {{ diary_entry.content|linebreaks }}
+
+
+            <div class="mt-4">
+                <a href="{% url 'diary:entries_list' %}" class="btn btn-secondary">← Назад</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно удаления -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Удалить запись?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Удалить "{{ diary_entry.title }}"?</p>
+            </div>
+            <div class="modal-footer">
+                <form action="{% url 'diary:entry_delete' diary_entry.pk %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Удалить</button>
+                </form>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

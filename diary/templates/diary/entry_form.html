@@ -1,0 +1,19 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Форма для книги{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2>Форма для ...</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="{% url 'diary:entries_list' %}" class="btn btn-primary">Отменить</a>
+    </form>
+</div>
+
+
+{% endblock %}

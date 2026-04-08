@@ -3,7 +3,7 @@
 {% block title %}Мой дневник{% endblock %}
 
 {% block content %}
-
+{% include 'diary/header.html' %}
 <div class="container list-group mt-5">
     {% with last_date=None %}
         {% for entry in diary_entries %}
@@ -15,7 +15,7 @@
             {% endifchanged %}
 
             <!-- Запись -->
-            <a href="#" class="list-group-item list-group-item-action">
+            <a href="{% url 'diary:entry_detail' entry.pk %}" class="list-group-item list-group-item-action">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h6 class="mb-1">{{ entry.title }}</h6>
