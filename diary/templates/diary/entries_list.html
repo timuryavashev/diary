@@ -7,7 +7,7 @@
 <div class="container list-group mt-5">
     {% with last_date=None %}
         {% for entry in diary_entries %}
-            {% ifchanged entry.entry_date %}
+            {% ifchanged entry.entry_date.date %}
                 <!-- Новая дата - показываем заголовок -->
                 <div class="mt-3 bg-light fw-bold">
                     {{ entry.entry_date|date:"l, d.m.Y" }}

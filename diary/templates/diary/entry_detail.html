@@ -21,7 +21,7 @@
         <div class="card-body">
             <div class="text-muted small mb-3">
                 📅 {{ diary_entry.entry_date|date:"d.m.Y" }} |
-                🕐 {{ diary_entry.created_at|date:"H:i" }}
+                🕐 {{ diary_entry.entry_date|date:"H:i" }}
                 {% if diary_entry.updated_at != diary_entry.created_at %}
                 | ✏️ Обновлено {{ diary_entry.updated_at|date:"d.m.Y" }}
                 {% endif %}

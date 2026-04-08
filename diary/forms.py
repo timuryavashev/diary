@@ -14,7 +14,7 @@ class DiaryEntryForm(forms.ModelForm):
         widgets = {
             "entry_date": forms.DateInput(
                 attrs={
-                    "type": "date",
+                    "type": "datetime-local",
                     "class": "form-control",
                 }
             ),

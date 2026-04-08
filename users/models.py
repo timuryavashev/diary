@@ -1,6 +1,11 @@
+import secrets
+
+from django.core.mail import send_mail
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.base_user import BaseUserManager
+
+from config.settings import EMAIL_HOST_USER, SITE_URL
 
 
 class CustomUserManager(BaseUserManager):
@@ -40,6 +45,9 @@ class CustomUser(AbstractUser):
 
     username = None
     email = models.EmailField(unique=True)
+    token = models.CharField(max_length=100, blank=True)
+    is_verified = models.BooleanField(default=False)
+
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
@@ -52,3 +60,8 @@ class CustomUser(AbstractUser):
 
     def __str__(self):
         return self.email
+
+    def generate_token(self):
+        self.token = secrets.token_urlsafe(30)
+        self.save()
+        send_mail("Подтвердите email", f"{SITE_URL}/verify/{self.token}/", EMAIL_HOST_USER, [self.email])
