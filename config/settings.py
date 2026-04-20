@@ -89,7 +89,7 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
@@ -109,3 +109,18 @@ SITE_URL = os.getenv("SITE_URL")
 
 LOGIN_REDIRECT_URL = "diary:home"
 LOGIN_URL = "users:login"
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost",
+    "http://localhost:8000",
+    "http://127.0.0.1",
+    "http://127.0.0.1:8000",
+    "http://150.241.94.236",
+    "http://150.241.94.236:8000",
+    "https://localhost",
+    "https://localhost:8000",
+    "https://127.0.0.1",
+    "https://127.0.0.1:8000",
+    "https://150.241.94.236",
+    "https://150.241.94.236:8000",
+]

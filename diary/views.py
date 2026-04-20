@@ -23,7 +23,7 @@ class DiaryEntryListView(LoginRequiredMixin, ListView):
         return queryset
 
 
-class DiaryHome(ListView):
+class DiaryHome(LoginRequiredMixin, ListView):
 
     model = DiaryEntry
     context_object_name = "diary_entries"
@@ -41,7 +41,7 @@ class DiaryHome(ListView):
         return context_data
 
 
-class DiaryEntryDetailView(DetailView):
+class DiaryEntryDetailView(LoginRequiredMixin, DetailView):
     model = DiaryEntry
     template_name = "diary/entry_detail.html"
     context_object_name = "diary_entry"
