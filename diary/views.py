@@ -1,15 +1,28 @@
 from django.views.generic import ListView, DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.urls import reverse, reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Q
 
 from diary.forms import DiaryEntryForm
 from diary.models import DiaryEntry
 
 
-class DiaryEntryListView(ListView):
+class DiaryEntryListView(LoginRequiredMixin, ListView):
     model = DiaryEntry
     context_object_name = 'diary_entries'
     template_name = 'diary/entries_list.html'
+    
+    def get_queryset(self):
+        queryset = DiaryEntry.objects.filter(owner=self.request.user)
+        query = self.request.GET.get('q')
+        if query:
+            queryset = queryset.filter(
+                Q(title__icontains=query) |
+                Q(content__icontains=query)
+            )
+
+        return queryset
 
 
 class DiaryHome(ListView):
@@ -25,7 +38,7 @@ class DiaryEntryDetailView(DetailView):
     context_object_name = 'diary_entry'
 
 
-class DiaryEntryCreateView(CreateView):
+class DiaryEntryCreateView(LoginRequiredMixin, CreateView):
 
     model = DiaryEntry
     template_name = 'diary/entry_form.html'
@@ -39,7 +52,7 @@ class DiaryEntryCreateView(CreateView):
         return reverse("diary:entry_detail", args=[self.object.pk])
 
 
-class DiaryEntryUpdateView(UpdateView):
+class DiaryEntryUpdateView(LoginRequiredMixin, UpdateView):
 
     model = DiaryEntry
     form_class = DiaryEntryForm
@@ -49,6 +62,6 @@ class DiaryEntryUpdateView(UpdateView):
         return reverse("diary:entry_detail", args=[self.object.pk])
 
 
-class DiaryEntryDeleteView(DeleteView):
+class DiaryEntryDeleteView(LoginRequiredMixin, DeleteView):
     model = DiaryEntry
     success_url = reverse_lazy('diary:entries_list')

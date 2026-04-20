@@ -11,7 +11,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 
 from config.settings import SITE_URL, EMAIL_HOST_USER
-from users.forms import CustomUserCreationForm, CustomUserUpdateForm
+from users.forms import CustomUserCreationForm, CustomUserUpdateForm, CustomLoginForm
 from users.models import CustomUser
 
 
@@ -44,6 +44,7 @@ class VerifyView(View):
 
 class CustomLoginView(LoginView):
     template_name = "users/login.html"
+    form_class = CustomLoginForm
 
     def form_valid(self, form):
         user = form.get_user()
@@ -95,14 +96,14 @@ class ResetConfirmView(View):
         return redirect("users:login")
 
 
-class UserDetailView(DetailView):
+class UserDetailView(LoginRequiredMixin, DetailView):
     model = CustomUser
     template_name = "users/user_detail.html"
     context_object_name = "custom_user"
 
     def dispatch(self, request, *args, **kwargs):
         custom_user = self.get_object()
-        if request.user != custom_user and not request.user.groups.filter(name="Managers").exists():
+        if request.user != custom_user:
             return HttpResponseForbidden("У вас нет права для просмотра информации")
         return super().dispatch(request, *args, **kwargs)
 
