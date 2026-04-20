@@ -1,17 +1,17 @@
 import secrets
 
-from django.http import HttpResponseForbidden
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.core.mail import send_mail
-from django.views.generic.edit import CreateView, UpdateView
-from django.contrib.auth.views import LoginView
-from django.views.generic import View, DetailView
-from django.urls import reverse_lazy, reverse
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import LoginView
+from django.core.mail import send_mail
+from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse, reverse_lazy
+from django.views.generic import DetailView, View
+from django.views.generic.edit import CreateView, UpdateView
 
-from config.settings import SITE_URL, EMAIL_HOST_USER
-from users.forms import CustomUserCreationForm, CustomUserUpdateForm, CustomLoginForm
+from config.settings import EMAIL_HOST_USER, SITE_URL
+from users.forms import CustomLoginForm, CustomUserCreationForm, CustomUserUpdateForm
 from users.models import CustomUser
 
 
@@ -77,7 +77,7 @@ class ResetPasswordView(View):
 
 class ResetConfirmView(View):
     def get(self, request, token):
-        user = get_object_or_404(CustomUser, token=token)
+        user = get_object_or_404(CustomUser, token=token)  # noqa
         return render(request, "users/reset_confirm.html", {"token": token})
 
     def post(self, request, token):

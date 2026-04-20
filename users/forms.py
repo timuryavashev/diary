@@ -1,13 +1,10 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.forms import AuthenticationForm
-
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
 from users.models import CustomUser
 
 
 class CustomUserCreationForm(UserCreationForm):
-
 
     class Meta:
 
@@ -31,14 +28,8 @@ class CustomUserCreationForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields["password1"].widget.attrs.update({
-            "class": "form-control",
-            "placeholder": "Введите пароль"
-        })
-        self.fields["password2"].widget.attrs.update({
-            "class": "form-control",
-            "placeholder": "Повторите пароль"
-        })
+        self.fields["password1"].widget.attrs.update({"class": "form-control", "placeholder": "Введите пароль"})
+        self.fields["password2"].widget.attrs.update({"class": "form-control", "placeholder": "Повторите пароль"})
 
 
 class CustomUserUpdateForm(UserCreationForm):
@@ -56,15 +47,20 @@ class CustomUserUpdateForm(UserCreationForm):
             "last_name": forms.TextInput(attrs={"class": "form-control"}),
         }
 
+
 class CustomLoginForm(AuthenticationForm):
     username = forms.EmailField(
-        widget=forms.EmailInput(attrs={
-            "class": "form-control",
-        })
+        widget=forms.EmailInput(
+            attrs={
+                "class": "form-control",
+            }
+        )
     )
 
     password = forms.CharField(
-        widget=forms.PasswordInput(attrs={
-            "class": "form-control",
-        })
+        widget=forms.PasswordInput(
+            attrs={
+                "class": "form-control",
+            }
+        )
     )

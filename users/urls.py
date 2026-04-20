@@ -1,8 +1,15 @@
 from django.contrib.auth.views import LogoutView
 from django.urls import path
 
-from .views import (CustomLoginView, RegisterView, ResetConfirmView, ResetPasswordView, UserDetailView,
-                    UserUpdateView, VerifyView)
+from .views import (
+    CustomLoginView,
+    RegisterView,
+    ResetConfirmView,
+    ResetPasswordView,
+    UserDetailView,
+    UserUpdateView,
+    VerifyView,
+)
 
 app_name = "users"
 
@@ -15,5 +22,4 @@ urlpatterns = [
     path("reset/<str:token>/", ResetConfirmView.as_view(), name="reset_confirm"),
     path("profile/<int:pk>/", UserDetailView.as_view(), name="user_detail"),
     path("profile/<int:pk>/update/", UserUpdateView.as_view(), name="user_update"),
-
 ]
