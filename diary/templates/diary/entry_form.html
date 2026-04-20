@@ -1,11 +1,23 @@
 {% extends 'diary/base.html' %}
 
-{% block title %}Форма для книги{% endblock %}
+{% block title %}
+{% if object %}
+Редактирование записи
+{% else %}
+Новая запись
+{% endif %}
+{% endblock %}
 
 {% block content %}
 
 <div class="container">
-    <h2>Форма для ...</h2>
+    <h2>
+        {% if object %}
+        Редактирование записи
+        {% else %}
+        Новая запись
+        {% endif %}
+    </h2>
     <form method="post">
         {% csrf_token %}
 
