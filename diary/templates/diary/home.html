@@ -1,0 +1,79 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Мой дневник{% endblock %}
+
+{% block content %}
+{% include 'diary/header.html' %}
+
+<div class="container">
+    <div class="row mb-5 g-3">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 text-white-50">Всего записей</h6>
+                            <h2 class="card-title mb-0">{{ all_entries }}</h2>
+                        </div>
+                        <div class="fs-1">📊</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 text-white-50">За этот месяц</h6>
+                            <h2 class="card-title mb-0">{{ month_entries }}</h2>
+                        </div>
+                        <div class="fs-1">📅</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-warning text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 text-white-50">Недельная активность</h6>
+                            <h2 class="card-title mb-0">{{ week_entries }}</h2>
+                        </div>
+                        <div class="fs-1">📈</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container list-group mt-5">
+
+        {% if diary_entries %}
+        <h6 style="text-align:center">Записи сегодня</h6>
+
+        {% for entry in diary_entries %}
+        <!-- Запись -->
+        <a href="{% url 'diary:entry_detail' entry.pk %}" class="list-group-item list-group-item-action">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-1">{{ entry.title }}</h6>
+                </div>
+                <small class="text-muted">{{ entry.created_at|date:"H:i" }}</small>
+            </div>
+            <p class="mb-1 small text-secondary mt-2">{{ entry.content|truncatewords:20 }}</p>
+        </a>
+        {% endfor %}
+        {% else %}
+        <h6 style="text-align:center">Сегодня записей нет, создайте первую запись</h6>
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

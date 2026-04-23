@@ -1,3 +1,8 @@
 from django.contrib import admin
 
-# Register your models here.
+from diary.models import DiaryEntry
+
+
+@admin.register(DiaryEntry)
+class CategoryAdmin(admin.ModelAdmin):
+    pass

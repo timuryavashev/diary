@@ -1,0 +1,29 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Профиль</h1>
+</div>
+
+<div class="container">
+
+    <div class="row">
+        <div class="col-9">
+
+            <p>Email: {{ custom_user.email }}</p>
+            <p>Имя: {{ custom_user.first_name }}</p>
+            <p>Фамилия: {{ custom_user.last_name }}</p>
+
+        </div>
+        <div class="col-3">
+
+            <a href="{% url 'users:user_update' custom_user.pk %}" class="btn btn-secondary">Редактировать</a>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+

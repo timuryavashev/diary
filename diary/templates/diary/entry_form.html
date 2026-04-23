@@ -1,0 +1,31 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}
+{% if object %}
+Редактирование записи
+{% else %}
+Новая запись
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2>
+        {% if object %}
+        Редактирование записи
+        {% else %}
+        Новая запись
+        {% endif %}
+    </h2>
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="{% url 'diary:entries_list' %}" class="btn btn-primary">Отменить</a>
+    </form>
+</div>
+
+
+{% endblock %}
